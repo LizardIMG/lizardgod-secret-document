@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document — @Lizardgod-z2m</title>
+  <style>
+    :root {
+      --bg: #0d0b14;
+      --panel: #171226;
+      --border: #382266;
+      --accent: #8a2be2;
+      --accent-soft: #b57cff;
+      --text: #f3efff;
+      --muted: #a699c4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #21123d 0%, var(--bg) 65%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      background: rgba(138, 43, 226, 0.16);
+      border: 1px solid rgba(181, 124, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.6rem;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    #doc-content {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      white-space: pre-wrap;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      filter: brightness(1.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">@Lizardgod-z2m Access Gate</div>
+    <h1 id="status-title">Checking subscription access...</h1>
+    <p id="status-desc">Redirecting to subscription verification...</p>
+
+    <!-- Put your document text inside #doc-content when you are ready -->
+    <div id="doc-content">
+◈🦎 HOW TO UNLOCK THE ◈Secret◈ ROLE IN BLUE TONGUE KINGDOM 🦎◈
+
+Welcome to the Blue Tongue Kingdom secret role guide! 🛡️✨ Only real grinders who pull the luck and follow every step unlock the ◈Secret◈ role. 💜🔥
+🎯 Steps to Get the ◈Secret◈ Role
+
+    Roll on the RNG Site for Prototype Rarity 🎲⚡
+
+        Head over to the RNG site and keep rolling until you hit Prototype rarity. 🌟🔥
+
+        This is your ticket to the hidden path—don't skip a thing!
+
+    	Grab Your Console Key 🔑💻
+
+        Once you pull Prototype, click f12 on your keyboard.
+
+        then you will see text saying unlockSecret("SKINK-KEY-[yourcode]").
+	
+	the [yourcode] part will be what ever your code is it wont actually say [yourcode].
+
+    	Generate Your Secret Code 🧩🔐
+
+        paste that whole part i said before so the unlockSecret("SKINK-KEY-[yourcode]") part only.
+
+        paste it into the console under the unlockSecret("SKINK-KEY-[yourcode]") part.
+
+    	Post the Code in the Secret Channel 🤫📩
+
+        then it will give you another code with a ? at the start of it.
+
+        go to the blue tongue kingdom server in the secret channel.
+	
+	and then paste it in there and you get a message from the secret bot.
+
+    	Claim the ◈Secret◈ Role via OAuth2 👑🎉
+
+        	then you click the link it sent you.
+
+        now it will say [YOU FOUND THE SECRET claim your prize] click it and then you get the role and you can 	flex on everyone 🦎💜 ([warning] this may be removed soon depends on how i feel about if i want it to be 	rare or not)
+
+	⚡ Quick Pro-Tips
+
+    	🎲 No Prototype yet? Keep rolling—rare pulls take patience!    
+	</div>
+
+    <div class="actions">
+      <button id="lock-btn" type="button" style="display:none;">Re-check Subscription</button>
+    </div>
+  </div>
+
+  <script>
+    const VERIFY_PAGE = "verify.html";
+    const STORAGE_KEY = "lizardgod_z2m_sub_verified_v1";
+
+    // Fast redirect if not verified yet
+    if (sessionStorage.getItem(STORAGE_KEY) !== "true") {
+      window.location.replace(VERIFY_PAGE);
+    } else {
+      document.getElementById("status-title").textContent = "Document Unlocked";
+      document.getElementById("status-desc").textContent =
+        "Verified subscription to @Lizardgod-z2m.";
+      document.getElementById("doc-content").style.display = "block";
+
+      const lockBtn = document.getElementById("lock-btn");
+      lockBtn.style.display = "inline-block";
+      lockBtn.addEventListener("click", () => {
+        sessionStorage.removeItem(STORAGE_KEY);
+        window.location.replace(VERIFY_PAGE);
+      });
+    }
+  </script>
+</body>
+</html>
